@@ -1,0 +1,4 @@
+Tipo,TAG,Número de Série,Unidade,Fabricante,Modelo,Potência,Rotação,Tensão,Corrente
+Motor Elétrico,01-MOT-0001,12345,PCM MORENO,WEG,W22,75 CV,1780 rpm,440 V,98 A
+Redutor,01-RED-0005,462346,PCM MORENO,MACOPEMA,MH3653,,,
+Bomba Centrífuga,01-BCE-0091,25204,PCM MORENO,EQUIPE,EQP.200.55,55 CV,1750 rpm,,

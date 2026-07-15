@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PCM Moreno | Etiquetas Técnicas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark"><span>◆</span><div><strong>USINA MORENO</strong><small>PCM · GESTÃO DE ATIVOS</small></div></div>
+    <div class="top-actions"><label class="file-button">Importar planilha<input id="spreadsheetInput" type="file" accept=".csv,.xlsx,.xls"></label><button id="helpButton" class="ghost">Guia rápido</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="control-panel">
+      <div class="panel-heading"><span>Cadastro do equipamento</span><small>Prévia atualiza automaticamente</small></div>
+      <label class="field"><span>Tipo de equipamento</span><select id="typeSelect"></select></label>
+      <label class="file-button full">Alterar foto do equipamento<input id="imageInput" type="file" accept="image/*"></label>
+      <div id="dynamicFields" class="fields"></div>
+      <div class="batch-box"><strong>Lote importado</strong><span id="batchStatus">Nenhuma planilha carregada</span><div class="batch-actions"><button id="previousRow" class="ghost" disabled>←</button><button id="nextRow" class="ghost" disabled>→</button><button id="generateAll" disabled>Gerar todas</button></div></div>
+    </aside>
+    <section class="preview-panel">
+      <div class="preview-toolbar"><div><strong>Pré-visualização</strong><span id="recordStatus">Etiqueta individual</span></div><div class="export-actions"><button id="pngButton">PNG</button><button id="jpgButton">JPG</button><button id="pdfButton">PDF</button><button id="printButton" class="ghost">Imprimir</button></div></div>
+      <div class="canvas-wrap"><canvas id="labelCanvas" width="1800" height="1200" aria-label="Prévia da etiqueta"></canvas></div>
+    </section>
+  </main>
+  <dialog id="mappingDialog"><form method="dialog" class="modal"><div class="modal-title"><div><h2>Mapeamento de colunas</h2><p>Relacione os cabeçalhos encontrados aos campos da etiqueta. O mapeamento é salvo neste navegador.</p></div><button value="cancel" class="icon-close">×</button></div><div id="mappingList" class="mapping-list"></div><div class="modal-footer"><button value="cancel" class="ghost">Cancelar</button><button id="applyMapping" value="default">Aplicar e carregar</button></div></form></dialog>
+  <dialog id="helpDialog"><form method="dialog" class="modal help"><div class="modal-title"><h2>Como utilizar</h2><button value="cancel" class="icon-close">×</button></div><ol><li>Escolha o tipo e preencha os campos para gerar uma etiqueta individual.</li><li>Ou importe um CSV/XLSX, confirme o mapeamento e navegue pelo lote.</li><li>Use PNG, JPG, PDF ou Imprimir para a etiqueta visível.</li><li>“Gerar todas” baixa um arquivo ZIP com uma imagem PNG por equipamento.</li><li>Para trocar as fotos padrão, substitua os arquivos na pasta <code>assets/</code>.</li></ol><p class="hint">Arquivos XLS antigos podem ser salvos como XLSX no Excel antes da importação.</p></form></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
